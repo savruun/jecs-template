@@ -11,7 +11,6 @@
 ]]
 
 const Workspace = game:GetService('Workspace')
-
 const PlanckRunService = require('@pkg/planck_runservice')
 
 const ct = require('@shared/components')
