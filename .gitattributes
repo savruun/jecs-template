@@ -1,0 +1,8 @@
+# Keep line endings stable across platforms. Without this, a Windows clone with
+# core.autocrlf=true converts these files to CRLF and `stylua --check` fails.
+* text=auto eol=lf
+
+*.rbxl  binary
+*.rbxlx binary
+*.rbxm  binary
+*.rbxmx binary

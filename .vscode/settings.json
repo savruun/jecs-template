@@ -1,0 +1,7 @@
+{
+  "evenBetterToml.schema.associations": {
+    "(^|[/\\\\])larvae\\.toml$": "file:///mnt/new_volume/Programming/Luau/Roblox/Huskfall/.larvae/larvae.schema.json"
+  },
+  "files.exclude": {},
+  "luau-lsp.server.path": "/mnt/new_volume/Programming/C++/Contributions/luau-lsp/build-release/luau-lsp"
+}

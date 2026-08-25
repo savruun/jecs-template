@@ -1,0 +1,18 @@
+const Players = game:GetService('Players')
+const fluid = require('@pkg/fluid')
+
+const player = Players.LocalPlayer
+const PlayerGui = player:WaitForChild('PlayerGui') :: PlayerGui
+
+const App = require('@ui/App')
+
+const UIProvider = {
+  __root = nil :: ScreenGui,
+}
+
+function UIProvider.Start(self: Self)
+	fluid.mount(<App />, PlayerGui)
+end
+
+type Self = typeof(UIProvider)
+return UIProvider

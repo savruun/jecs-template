@@ -1,0 +1,22 @@
+input = "src"
+output = "dist"
+target = "roblox-string"
+exclude = ["dist/**"]
+
+[fmt]
+recommended = true
+column_width = 120
+indent_type = "spaces"
+indent_width = 2
+quote_style = "auto-prefer-single"
+if_expression = { expand = "always", style = "block", placement = "next-line", indent = 1 }
+prefer_const = { enabled = true, mutated_tables_stay_local = true }
+space_after_function_names = "definitions"
+luaux.attribute_per_line = true
+
+[lint]
+std = "roblox"
+recommended = true
+
+[worms]
+luaux = { repo = "larvae-luau/luaux-worm", version = "^" }

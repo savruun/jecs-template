@@ -1,0 +1,46 @@
+[package]
+name = "savruun/chiefproject"
+version = "0.1.0"
+authors = []
+
+[target]
+environment = "shared"
+
+[dependencies]
+Core = { name = "chief/core", version = "^" }
+Lifecycles = { name = "chief/lifecycles", version = "^" }
+Dependencies = { name = "chief/dependencies", version = "^" }
+Traits = { name = "chief/traits", version = "^" }
+fluid = { name = "ffrostfall/fluid", version = "^", index = "wally" }
+vow = { name = "synttx/vow", version = "^", index = "wally" }
+profilestore = { name = "lm-loleris/profilestore", version = "^", index = "wally" }
+replecs = { name = "pepeeltoro41/replecs", version = "^", index = "wally" }
+jecs = { name = "ukendio/jecs", version = "^", index = "wally" }
+future = { name = "red-blox/future", version = "^", index = "wally" }
+yetanothernet = { name = "yetanotherclown/yetanothernet", version = "0.10.0-alpha.5", index = "wally" }
+axis = { name = "neond00m/axis", version = "^", index = "wally" }
+planck = { name = "yetanotherclown/planck", version = "0.3.0-rc.2", index = "wally" }
+planck_runservice = { name = "yetanotherclown/planck-runservice", version = "0.3.0-rc.2", index = "wally" }
+
+[overrides]
+"replecs.jecs" = "jecs"
+
+[tools]
+rojo = "rojo-rbx/rojo@7.7.0"
+lest = "lest-luau/lest@0.5.0"
+luaux = "luau-xml/luaux@0.1.3"
+blink = "1Axen/blink@0.18.8"
+
+[scripts]
+sourcemap = "rojo sourcemap default.project.json -o sourcemap.json"
+serve = "rojo serve default.project.json"
+fmt = "larvae fmt"
+lint = "larvae lint"
+build = "embr run build:dist && embr run build:net && embr run build:place"
+"build:place" = "rojo build default.project.json -o game.rbxlx"
+"build:net" = "blink net.blink"
+"build:dist" = "larvae process"
+
+[indices]
+wally = "https://github.com/UpliftGames/wally-index"
+pesde = "https://github.com/pesde-pkg/index"

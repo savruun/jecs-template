@@ -1,0 +1,15 @@
+{
+  "aliases": {
+    "client": "src/client",
+    "server": "src/server",
+    "shared": "src/shared",
+    "pkg": "packages/roblox",
+    "ui": "src/client/Interface",
+    "csystems": "src/client/Systems",
+    "ssystems": "src/server/Systems",
+    "systems": "src/shared/Systems"
+  },
+  "lint": {
+    "*": false
+  }
+}

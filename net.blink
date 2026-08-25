@@ -1,0 +1,9 @@
+option ServerOutput = "src/server/net"
+option ClientOutput = "src/client/net"
+
+--- Full world snapshot. The client asks for it once, after it connects.
+--- Component updates go over YetAnotherNet, not this file.
+function RecieveFull {
+  Yield: Coroutine,
+  Return: (buffer?, unknown[][]?)
+}

@@ -1,0 +1,14 @@
+const fluid = require('@pkg/fluid')
+
+local function App()
+  return <ScreenGui
+    Name="FLUID_ROOT"
+    IgnoreGuiInset
+    ResetOnSpawn={ false }
+  >
+    <TextLabel>test</TextLabel>
+  </ScreenGui>
+end
+
+
+return App
