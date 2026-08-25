@@ -19,6 +19,7 @@ const scheduler = planck.Scheduler.new(world):addSystems({
   require('@systems/Setup/player'),
   require('@systems/Setup/cleanup'),
   require('@systems/net_begin_frame'),
+  require('@ssystems/players'),
   require('@systems/lifetime'),
   require('@ssystems/replication'),
   require('@systems/net_end_frame'),

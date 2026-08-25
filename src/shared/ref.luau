@@ -9,9 +9,10 @@ local refs: { [any]: any } = {}
   Gets an entity the given key references to.
   If the key is nil, an entirely new entity is created and returned.
   If the key doesn't reference an entity, a new entity is made for it to reference and returned.
-  @param key any
+  The returned entity is typed after the key: `ref(player)` returns a `jecs.Entity<Player>`.
+  @param key T?
 ]]
-local function ref (key: any, initer: ((entity: jecs.Entity) -> ())?): jecs.Entity
+local function ref<T> (key: T?, initer: ((entity: jecs.Entity<T>) -> ())?): jecs.Entity<T>
   if not key then
     return world:entity()
   end
@@ -31,16 +32,21 @@ local function ref (key: any, initer: ((entity: jecs.Entity) -> ())?): jecs.Enti
 end
 
 -- For the `__call`` metamethod
-local function __call (_, key: any, initer: (entity: jecs.Entity) -> ())
+local function __call<T> (_, key: T?, initer: ((entity: jecs.Entity<T>) -> ())?): jecs.Entity<T>
   return ref(key, initer)
 end
 
-local function search (key: any)
+--[[
+  Looks up the entity the given key references, without creating one.
+  Returns nil if the key is nil or nothing is listed under it.
+  @param key any
+]]
+local function search<T> (key: any): jecs.Entity<T>?
   if not key then
     return nil
   end
-  const entity = refs[key]
 
+  const entity = refs[key]
   if not entity then
     return nil
   end
@@ -48,14 +54,24 @@ local function search (key: any)
   return entity
 end
 
-function set (key: any, entity: jecs.Entity)
+--[[
+  Lists an existing entity under the given key, overwriting any previous reference.
+  @param key any
+]]
+function set<T> (key: any, entity: jecs.Entity<T>)
   refs[key] = entity
 end
 
+--[[
+  Removes the reference listed under the given key, if any.
+  The entity itself is untouched.
+  @param key any
+]]
 function unlist (key: any)
   if not key then
     return
   end
+
   refs[key] = nil
 end
 
@@ -69,6 +85,6 @@ const lib = {
   unlist = unlist,
 }
 
-const REF = (setmetatable :: any)(lib, metatable) :: typeof(ref) & typeof(setmetatable(lib, metatable))
+const REF: setmetatable<typeof(lib), typeof(metatable)> = setmetatable(lib, metatable)
 
 return REF

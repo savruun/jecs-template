@@ -24,7 +24,7 @@ local function PLAYER ()
   world:set(
     ct.player,
     replecs.custom_handler,
-    function (player: Player): jecs.Entity
+    function (player: Player): jecs.Entity<any>
       return ref(player)
     end
   )
@@ -32,7 +32,7 @@ local function PLAYER ()
   replicator:register_custom_id(
     replecs.create_custom_id(
       'player',
-      function (ctx)
+      function (ctx): jecs.Entity<any>
         return ref(ctx.component(ct.player))
       end
     )
