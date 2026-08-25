@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   The jecs world.
 

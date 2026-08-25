@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Returns a function that is true once every `period` seconds.
   Use it to throttle a system that must not run every frame.

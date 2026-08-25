@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Mirrors Players into the world.
 

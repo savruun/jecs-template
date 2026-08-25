@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   The replecs instance both sides share.
 

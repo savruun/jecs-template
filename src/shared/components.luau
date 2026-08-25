@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Every component the game replicates or queries.
 

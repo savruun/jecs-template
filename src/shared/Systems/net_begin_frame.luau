@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Publishes the packets that arrived since the last frame. Runs on First,
   ahead of everything else, so every system this frame reads the same

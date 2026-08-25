@@ -1,28 +1,29 @@
---!strict
---!optimize 2
-
 --[[
   The server's Planck scheduler and the systems on it.
 
   Nothing runs until `@server/Providers/ECSProvider` attaches the RunService
-  plugin. The list is not the run order: each system module carries its
-  phase, and Planck orders the phases.
+  plugin. The systems are discovered, not listed: every ModuleScript under
+  the shared and server Systems folders is a system. Discovery order is not
+  the run order: each system module carries its phase, and Planck orders
+  the phases.
 ]]
+
+const ReplicatedStorage = game:GetService('ReplicatedStorage')
 
 const planck = require('@pkg/planck')
 
 const world = require('@shared/world')
 
-const scheduler = planck.Scheduler.new(world):addSystems({
-  require('@systems/Setup/components'),
-  require('@systems/Setup/transform'),
-  require('@systems/Setup/player'),
-  require('@systems/Setup/cleanup'),
-  require('@systems/net_begin_frame'),
-  require('@ssystems/players'),
-  require('@systems/lifetime'),
-  require('@ssystems/replication'),
-  require('@systems/net_end_frame'),
-})
+local systems = {}
+
+for _, folder in { ReplicatedStorage.Shared.Systems, script.Parent.Systems } do
+  for _, module in folder:GetDescendants() do
+    if module:IsA('ModuleScript') then
+      table.insert(systems, require(module) :: any)
+    end
+  end
+end
+
+const scheduler = planck.Scheduler.new(world):addSystems(systems)
 
 return scheduler

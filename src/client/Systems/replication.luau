@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Applies the component updates the server sends.
 

@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Pushes every entity's Transform onto the part that renders it. Runs on
   PostUpdate, after the gameplay systems have moved things.

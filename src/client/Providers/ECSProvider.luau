@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Boots jecs and replecs, pulls the first world snapshot, then hands the
   frame loop to Planck.

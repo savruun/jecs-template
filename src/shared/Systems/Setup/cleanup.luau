@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Runs an entity's Cleanup callback when the component leaves the world,
   which includes the entity being deleted. Use it to release instances.

@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 -- Boots jecs and replecs, and hands the frame loop to Planck.
 
 const PlanckRunService = require('@pkg/planck_runservice')

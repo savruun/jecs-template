@@ -1,5 +1,3 @@
---!optimize 2
-
 --[[
   From the official jecs repo (modules/collect.luau).
 

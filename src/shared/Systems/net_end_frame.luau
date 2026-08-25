@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Flushes everything the systems queued this frame. Runs on Last, so a
   packet sent this frame leaves this frame instead of waiting for the next

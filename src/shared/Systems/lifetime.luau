@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 -- Deletes entities that outlived their Lifetime.
 
 const PlanckRunService = require('@pkg/planck_runservice')

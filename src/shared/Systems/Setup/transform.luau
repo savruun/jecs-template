@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Custom encoding for Transform: 24 bytes instead of the default variant
   encoding. Position and rotation both survive the round trip.

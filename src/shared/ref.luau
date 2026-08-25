@@ -1,5 +1,3 @@
---!optimize 2
-
 const jecs = require('@pkg/jecs')
 const world = require('@shared/world')
 

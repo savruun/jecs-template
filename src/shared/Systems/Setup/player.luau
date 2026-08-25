@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Resolves a Player to the same entity on both sides.
 

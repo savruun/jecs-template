@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Collects what changed in the world and queues it for each player.
 

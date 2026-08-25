@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Network routes for component replication.
 

@@ -1,6 +1,3 @@
---!strict
---!optimize 2
-
 --[[
   Registers every shared component with replecs, once, on the Startup phase.
 
