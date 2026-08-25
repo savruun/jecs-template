@@ -17,8 +17,14 @@ const query = world:query(ct.model, ct.transform):cached()
 
 local function TRANSFORM ()
   for _, archetype in query:archetypes() do
-    const models = archetype.columns[world.component_index[ct.model].records[archetype.id]]
-    const transforms = archetype.columns[world.component_index[ct.transform].records[archetype.id]]
+    --[[
+      A column is an array aligned with the archetype's entity list: row i
+      of every column belongs to the same entity. So the model column and
+      the transform column are already the pair of parallel arrays
+      BulkMoveTo wants, and they feed it with no copying.
+    ]]
+    const models: { BasePart } = archetype.columns_map[ct.model]
+    const transforms: { CFrame } = archetype.columns_map[ct.transform]
 
     Workspace:BulkMoveTo(models, transforms)
   end
