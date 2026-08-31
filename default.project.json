@@ -13,6 +13,10 @@
     "ServerScriptService": {
       "Server": {
         "$path": "src/server"
+      },
+
+      "Packages": {
+        "$path": "packages/server"
       }
     },
     "StarterPlayer": {

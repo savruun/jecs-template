@@ -12,6 +12,7 @@ const ReplicatedStorage = game:GetService('ReplicatedStorage')
 
 const planck = require('@pkg/planck')
 
+const debugger = require('@shared/debugger')
 const world = require('@shared/world')
 
 local systems = {}
@@ -25,5 +26,8 @@ for _, folder in { ReplicatedStorage.Shared.Systems, script.Parent.Systems } do
 end
 
 const scheduler = planck.Scheduler.new(world):addSystems(systems)
+
+-- In Studio, publishes the world and the systems to jabby.
+debugger.attach(scheduler)
 
 return scheduler

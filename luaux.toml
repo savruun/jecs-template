@@ -18,6 +18,7 @@ out = "build"
 # is location-dependent, and your own import always works.
 [factory]
 create = "fluid.create"   # default: "create"
+backend = "table"
 
 # Rename elements. An override retires the original spelling, so once TextLabel
 # is renamed, <TextLabel> is an error and <text> is the name.

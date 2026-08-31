@@ -4,7 +4,9 @@
     "server": "src/server",
     "shared": "src/shared",
     "pkg": "packages/roblox",
+    "spkg": "packages/server",
     "ui": "src/client/Interface",
+    "lib": "src/shared/Lib",
     "csystems": "src/client/Systems",
     "ssystems": "src/server/Systems",
     "systems": "src/shared/Systems"

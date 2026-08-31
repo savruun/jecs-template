@@ -2,6 +2,34 @@
 version = 2
 
 [[package]]
+name = "alicesaidhi/jabby"
+version = "0.6.1"
+environment = "roblox"
+link = "jabby"
+index = "https://github.com/UpliftGames/wally-index"
+type = "zip"
+url = "https://api.wally.run/v1/package-contents/alicesaidhi/jabby/0.6.1"
+
+[package.redirects]
+jecs = "ukendio/jecs"
+
+[[package]]
+name = "alicesaidhi/pebble"
+version = "0.2.0"
+environment = "roblox"
+index = "https://github.com/UpliftGames/wally-index"
+type = "zip"
+url = "https://api.wally.run/v1/package-contents/alicesaidhi/pebble/0.2.0"
+
+[[package]]
+name = "centau/vide"
+version = "0.4.1"
+environment = "roblox"
+index = "https://github.com/UpliftGames/wally-index"
+type = "zip"
+url = "https://api.wally.run/v1/package-contents/centau/vide/0.4.1"
+
+[[package]]
 name = "chief/bin"
 version = "0.2.0"
 environment = "roblox"
@@ -102,15 +130,6 @@ type = "zip"
 url = "https://api.wally.run/v1/package-contents/red-blox/spawn/1.1.0"
 
 [[package]]
-name = "synttx/vow"
-version = "1.0.1"
-environment = "roblox"
-link = "vow"
-index = "https://github.com/UpliftGames/wally-index"
-type = "zip"
-url = "https://api.wally.run/v1/package-contents/synttx/vow/1.0.1"
-
-[[package]]
 name = "ukendio/jecs"
 version = "0.11.0"
 environment = "roblox"
@@ -127,6 +146,19 @@ link = "planck"
 index = "https://github.com/UpliftGames/wally-index"
 type = "zip"
 url = "https://api.wally.run/v1/package-contents/yetanotherclown/planck/0.3.0-rc.2"
+
+[[package]]
+name = "yetanotherclown/planck-jabby"
+version = "0.3.0-rc.2"
+environment = "roblox"
+link = "planck_jabby"
+index = "https://github.com/UpliftGames/wally-index"
+type = "zip"
+url = "https://api.wally.run/v1/package-contents/yetanotherclown/planck-jabby/0.3.0-rc.2"
+
+[package.redirects]
+Jabby = "alicesaidhi/jabby"
+Planck = "yetanotherclown/planck"
 
 [[package]]
 name = "yetanotherclown/planck-runservice"

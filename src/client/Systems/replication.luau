@@ -11,7 +11,7 @@ const PlanckRunService = require('@pkg/planck_runservice')
 
 const replicator = require('@client/replicator')
 const routes = require('@shared/routes')
-const ref = require('@shared/ref')
+const ref = require('@lib/ref')
 
 local function REPLICATION ()
   replicator:init()

@@ -20,3 +20,10 @@ recommended = true
 
 [worms]
 luaux = { repo = "larvae-luau/luaux-worm", version = "^" }
+data = { repo = "savruun/data-parsing-worm", version = "^" }
+# The oop worm has no GitHub release yet. Add it back once one exists:
+# oop = { repo = "savruun/oop-worm", version = "^" }
+# Then also set [lint.rules] oop.private_access = "deny".
+
+[lsp]
+enabled = true

@@ -12,7 +12,6 @@ Lifecycles = { name = "chief/lifecycles", version = "^" }
 Dependencies = { name = "chief/dependencies", version = "^" }
 Traits = { name = "chief/traits", version = "^" }
 fluid = { name = "ffrostfall/fluid", version = "^", index = "wally" }
-vow = { name = "synttx/vow", version = "^", index = "wally" }
 profilestore = { name = "lm-loleris/profilestore", version = "^", index = "wally" }
 replecs = { name = "pepeeltoro41/replecs", version = "^", index = "wally" }
 jecs = { name = "ukendio/jecs", version = "^", index = "wally" }
@@ -21,9 +20,14 @@ yetanothernet = { name = "yetanotherclown/yetanothernet", version = "0.10.0-alph
 axis = { name = "neond00m/axis", version = "^", index = "wally" }
 planck = { name = "yetanotherclown/planck", version = "0.3.0-rc.2", index = "wally" }
 planck_runservice = { name = "yetanotherclown/planck-runservice", version = "0.3.0-rc.2", index = "wally" }
+jabby = { name = "alicesaidhi/jabby", version = "0.6.1", index = "wally" }
+planck_jabby = { name = "yetanotherclown/planck-jabby", version = "0.3.0-rc.2", index = "wally" }
 
 [overrides]
 "replecs.jecs" = "jecs"
+"jabby.jecs" = "jecs"
+"planck_jabby.Jabby" = "jabby"
+"planck_jabby.Planck" = "planck"
 
 [tools]
 rojo = "rojo-rbx/rojo@7.7.0"
@@ -33,7 +37,8 @@ blink = "1Axen/blink@0.18.8"
 
 [scripts]
 sourcemap = "rojo sourcemap default.project.json -o sourcemap.json"
-serve = "rojo serve default.project.json"
+serve = "rojo serve .larvae/build.project.json"
+dev = ["larvae process --watch", "embr serve"]
 fmt = "larvae fmt"
 lint = "larvae lint"
 build = "embr run build:dist && embr run build:net && embr run build:place"

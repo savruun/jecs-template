@@ -11,7 +11,9 @@ const UIProvider = {
 }
 
 function UIProvider.Start(self: Self)
-	fluid.mount(<App />, PlayerGui)
+	fluid.mount(function()
+    return <App />
+  end, PlayerGui)
 end
 
 type Self = typeof(UIProvider)

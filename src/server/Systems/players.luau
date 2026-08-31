@@ -16,9 +16,9 @@ const PlanckRunService = require('@pkg/planck_runservice')
 const replicator = require('@server/replicator')
 
 const ct = require('@shared/components')
-const collect = require('@shared/collect')
+const collect = require('@lib/collect')
 const world = require('@shared/world')
-const ref = require('@shared/ref')
+const ref = require('@lib/ref')
 
 local function addPlayer (player: Player)
   const entity = ref(player)
@@ -32,8 +32,8 @@ local function addPlayer (player: Player)
   ]]
   -- replecs isn't generic over the entity's phantom type, so the typed
   -- entity narrows through `Entity<any>` at its boundary.
-  replicator:set_custom(entity :: jecs.Entity<any>, ct.player)
-  replicator:set_reliable(entity :: jecs.Entity<any>, ct.player)
+  replicator:set_custom(entity, ct.player)
+  replicator:set_reliable(entity, ct.player)
 end
 
 local function removePlayer (player: Player)

@@ -14,14 +14,14 @@ const ct = require('@shared/components')
 const world = require('@shared/world')
 
 local function COMPONENTS ()
-  for name, component in (ct :: any) :: { [string]: jecs.Entity } do
+  for name, component in ct do
     world:set(component, jecs.Name, name)
     world:add(component, replecs.shared)
   end
 end
 
 return {
-  name = 'components',
+  name = 'setup_components',
   system = COMPONENTS,
   phase = planck.Phase.Startup,
 }

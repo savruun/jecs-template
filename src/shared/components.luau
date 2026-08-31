@@ -8,25 +8,21 @@
 ]]
 
 const jecs = require('@pkg/jecs')
-const world = require('@shared/world')
+
 const ct = {
-  --[[
-    The player an entity belongs to. Replicated through a custom id, so the
-    client resolves it to the same entity the server used.
-  ]]
-  player = world:component() :: jecs.Entity<Player>,
-  -- Marks the entity of the player running this client. Client only.
-  Client = world:entity(),
-  transform = world:component() :: jecs.Entity<CFrame>,
-  size = world:component() :: jecs.Entity<Vector3>,
-  color = world:component() :: jecs.Entity<Color3>,
-  -- The part that renders an entity. Client only, never replicated.
-  model = world:component() :: jecs.Entity<BasePart>,
-  -- Seconds the entity lives for, counted from `spawned_at`.
-  lifetime = world:component() :: jecs.Entity<number>,
-  spawned_at = world:component() :: jecs.Entity<number>,
-  -- Runs once when the entity is deleted. Use it to release instances.
-  cleanup = world:component() :: jecs.Entity<(entity: jecs.Entity) -> ()>,
+  player = jecs.component<<Player>>(),
+  Client = jecs.tag(),
+  transform = jecs.component<<CFrame>>(),
+  size = jecs.component<<Vector3>>(),
+  color = jecs.component<<Color3>>(),
+  model = jecs.component<<BasePart>>(),
+  lifetime = jecs.component<<number>>(),
+  spawned_at = jecs.component<<number>>(),
+  cleanup = jecs.component<<(entity: jecs.Entity) -> ()>>(),
 }
+
+for name, component in ct do
+  jecs.meta(component, jecs.Name, name)
+end
 
 return table.freeze(ct)

@@ -11,10 +11,9 @@ const net = require('@client/net')
 const replicator = require('@client/replicator')
 const replication = require('@csystems/replication')
 const scheduler = require('@client/scheduler')
-
 const ct = require('@shared/components')
 const world = require('@shared/world')
-const ref = require('@shared/ref')
+const ref = require('@lib/ref')
 
 const ECSProvider = {
   --[[

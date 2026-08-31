@@ -12,7 +12,7 @@ const PlanckRunService = require('@pkg/planck_runservice')
 const net = require('@server/net')
 const replicator = require('@server/replicator')
 const routes = require('@shared/routes')
-const interval = require('@shared/interval')
+const interval = require('@lib/interval')
 
 local function REPLICATION ()
   replicator:init()

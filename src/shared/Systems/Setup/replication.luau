@@ -1,15 +1,33 @@
 --[[
-  Custom encoding for Transform: 24 bytes instead of the default variant
-  encoding. Position and rotation both survive the round trip.
+  Resolves a Player to the same entity on both sides.
+
+  Entity ids are local to each world, so the server cannot send one and
+  expect it to mean anything. The Player component travels as a Player
+  instance instead, and the receiving side looks up its own entity for it:
+  through the custom handler when it rides along another entity, and through
+  the `player` custom id when it addresses the player's own entity.
 ]]
 
 const planck = require('@pkg/planck')
+const jecs = require('@pkg/jecs')
 const replecs = require('@pkg/replecs')
 
 const ct = require('@shared/components')
+const replicator = require('@shared/replicator')
 const world = require('@shared/world')
+const ref = require('@lib/ref')
 
-local function SERIALIZE_TRANSFORM ()
+local function REPLICATION ()
+  --[[ Hooks ]]
+  world:set(
+    ct.player,
+    replecs.custom_handler,
+    function (player: Player): jecs.Entity<any>
+      return ref(player)
+    end
+  )
+
+  --[[ Custom Serialization ]]
   world:set(
     ct.transform,
     replecs.serdes,
@@ -37,10 +55,20 @@ local function SERIALIZE_TRANSFORM ()
       end,
     }
   )
+
+  --[[ Custom IDs ]]
+  replicator:register_custom_id(
+    replecs.create_custom_id(
+      'player',
+      function (ctx): jecs.Entity<any>
+        return ref(ctx.component(ct.player))
+      end
+    )
+  )
 end
 
 return {
-  name = 'serialize_transform',
-  system = SERIALIZE_TRANSFORM,
+  name = 'setup_replication',
+  system = REPLICATION,
   phase = planck.Phase.Startup,
 }

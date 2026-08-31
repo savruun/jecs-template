@@ -10,5 +10,6 @@
 const jecs = require('@pkg/jecs')
 
 require('@pkg/replecs')
+require('@shared/components')
 
 return jecs.world()

@@ -1,6 +1,6 @@
 const fluid = require('@pkg/fluid')
 
-local function App()
+local function App(): ScreenGui
   return <ScreenGui
     Name="FLUID_ROOT"
     IgnoreGuiInset
@@ -9,6 +9,5 @@ local function App()
     <TextLabel>test</TextLabel>
   </ScreenGui>
 end
-
 
 return App
